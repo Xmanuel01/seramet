@@ -1,34 +1,26 @@
-const stats = [
-  { label: "Performance experiments", value: "Iterating" },
-  { label: "Memory optimisation research", value: "Active" },
-  { label: "AI-specialised language design", value: "Core focus" },
-  { label: "Security-focused development", value: "Foundational" },
+const rows = [
+  { title: "Performance experiments", tag: "Enkai · Active" },
+  { title: "Memory optimisation", tag: "Runtime" },
+  { title: "AI-specialised language design", tag: "Language" },
+  { title: "Security-focused development", tag: "Safety" },
 ];
 
 export function Research() {
   return (
-    <section id="research" className="relative py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="mb-12 max-w-3xl">
-          <div className="mb-4 text-xs uppercase tracking-[0.25em] text-gold">Research</div>
-          <h2 className="font-display text-4xl font-semibold tracking-tight text-ivory sm:text-5xl">
-            Research-driven <span className="text-gradient">technology</span>.
-          </h2>
-        </div>
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="rounded-2xl glass p-7">
-              <div className="font-display text-2xl font-semibold text-gradient">{s.value}</div>
-              <div className="mt-2 text-sm text-muted-foreground">{s.label}</div>
-            </div>
-          ))}
-        </div>
-
-        <p className="mt-8 max-w-2xl text-sm text-muted-foreground">
-          Benchmarks and technical reports will be published as Enkai matures.
-        </p>
-      </div>
+    <section id="research" className="mx-auto max-w-[1360px] px-6 py-28">
+      <h2 className="mb-6 text-[32px] font-medium tracking-[-0.02em]">Research</h2>
+      <ul className="border-t border-border">
+        {rows.map((r) => (
+          <li
+            key={r.title}
+            className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-b border-border px-2 py-6 transition-colors hover:bg-[#f3f2ee]"
+          >
+            <span className="text-xl font-medium">{r.title}</span>
+            <span className="text-sm text-muted-foreground">{r.tag}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-5 text-sm text-[#6e6e6e]">Benchmarks will be published as Enkai matures.</p>
     </section>
   );
 }

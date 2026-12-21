@@ -108,7 +108,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact-form" className="relative py-24 lg:py-32">
+    <section id="contact-form" className="relative pb-28">
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
           {/* Left — heading */}
@@ -117,7 +117,7 @@ export function Contact() {
               Contact
             </div>
             <h2 className="font-display text-4xl font-semibold tracking-tight text-ivory sm:text-5xl">
-              Let's build the <span className="text-gradient">future</span> together.
+              Let's build the future together.
             </h2>
             <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
               Whether you're a developer, researcher, or partner — reach out. We
@@ -279,7 +279,7 @@ function Field({
         disabled={disabled}
         aria-invalid={hasError || undefined}
         aria-describedby={describedBy}
-        className={`w-full rounded-xl border bg-background/40 px-4 py-3 text-sm text-ivory placeholder:text-muted-foreground/60 outline-none transition-colors ${
+        className={`w-full rounded-xl border bg-white px-4 py-3 text-sm text-ivory placeholder:text-muted-foreground/60 outline-none transition-colors ${
           hasError
             ? "border-destructive/70 focus:border-destructive"
             : "border-border focus:border-gold/60"
@@ -314,7 +314,7 @@ function TextareaField({
         placeholder={placeholder}
         aria-invalid={hasError || undefined}
         aria-describedby={describedBy}
-        className={`w-full resize-none rounded-xl border bg-background/40 px-4 py-3 text-sm text-ivory placeholder:text-muted-foreground/60 outline-none transition-colors ${
+        className={`w-full resize-none rounded-xl border bg-white px-4 py-3 text-sm text-ivory placeholder:text-muted-foreground/60 outline-none transition-colors ${
           hasError
             ? "border-destructive/70 focus:border-destructive"
             : "border-border focus:border-gold/60"
@@ -340,7 +340,7 @@ function StatusBox({
 }: { icon: React.ReactNode; tone: "success" | "error"; children: React.ReactNode }) {
   const cls =
     tone === "success"
-      ? "border-[oklch(0.7_0.15_150_/_0.4)] bg-[oklch(0.3_0.08_150_/_0.2)] text-[oklch(0.85_0.12_150)]"
+      ? "border-[#bcd3c6] bg-[var(--sage)] text-[#0f5a45]"
       : "border-destructive/40 bg-destructive/10 text-destructive";
   return (
     <div className={`flex items-center gap-2 rounded-xl border px-4 py-3 text-sm ${cls}`}>
