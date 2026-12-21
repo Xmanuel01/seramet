@@ -46,44 +46,40 @@
 :root {
   --radius: 0.875rem;
 
-  /* Seramet palette — dawn over deep night */
-  --background: oklch(0.14 0.012 50);          /* deep black, warm */
-  --foreground: oklch(0.96 0.012 80);          /* ivory */
+  /* Seramet palette — clean light, warm neutral shades, brand green */
+  --background: #ffffff;
+  --foreground: #0d0d0d;
 
-  --card: oklch(0.18 0.018 55);
-  --card-foreground: oklch(0.96 0.012 80);
-  --popover: oklch(0.18 0.018 55);
-  --popover-foreground: oklch(0.96 0.012 80);
+  --card: #ffffff;
+  --card-foreground: #0d0d0d;
+  --popover: #ffffff;
+  --popover-foreground: #0d0d0d;
 
-  --primary: oklch(0.82 0.14 78);              /* soft gold */
-  --primary-foreground: oklch(0.16 0.02 50);
-  --secondary: oklch(0.24 0.03 55);            /* dark bronze */
-  --secondary-foreground: oklch(0.96 0.012 80);
-  --muted: oklch(0.22 0.02 55);
-  --muted-foreground: oklch(0.74 0.02 75);
-  --accent: oklch(0.74 0.16 60);               /* sunrise amber */
-  --accent-foreground: oklch(0.16 0.02 50);
+  --primary: #0d0d0d;
+  --primary-foreground: #ffffff;
+  --secondary: #f6f5f1;                         /* warm stone shade */
+  --secondary-foreground: #0d0d0d;
+  --muted: #f6f5f1;
+  --muted-foreground: #5d5d5d;
+  --accent: #eef2eb;                            /* soft Enkai green shade */
+  --accent-foreground: #0d0d0d;
 
-  --destructive: oklch(0.62 0.22 25);
-  --destructive-foreground: oklch(0.98 0.01 80);
+  --destructive: #c0392b;
+  --destructive-foreground: #ffffff;
 
-  --border: oklch(0.32 0.02 60 / 60%);
-  --input: oklch(0.32 0.02 60 / 60%);
-  --ring: oklch(0.82 0.14 78 / 60%);
+  --border: #e6e4de;
+  --input: #dddad3;
+  --ring: #0f5a45;
 
-  --gold: oklch(0.86 0.15 82);
-  --amber: oklch(0.74 0.18 55);
-  --bronze: oklch(0.46 0.08 55);
-  --ivory: oklch(0.96 0.012 80);
-  --cocoa: oklch(0.22 0.03 45);
+  --gold: #0f5a45;                              /* brand green (from logo) */
+  --amber: #0f5a45;
+  --bronze: #5d5d5d;
+  --ivory: #0d0d0d;                             /* strong text */
+  --cocoa: #16301f;
 
-  --gradient-sunrise: linear-gradient(135deg, oklch(0.74 0.18 55) 0%, oklch(0.86 0.15 82) 60%, oklch(0.96 0.04 90) 100%);
-  --gradient-night: radial-gradient(ellipse at top, oklch(0.22 0.03 55) 0%, oklch(0.12 0.012 50) 70%);
-  --gradient-text: linear-gradient(180deg, oklch(0.98 0.02 85) 0%, oklch(0.78 0.12 70) 100%);
-  --gradient-border: linear-gradient(135deg, oklch(0.86 0.15 82 / 50%), oklch(0.46 0.08 55 / 10%));
-
-  --shadow-glow: 0 0 60px -10px oklch(0.78 0.18 65 / 0.45);
-  --shadow-elev: 0 30px 80px -30px oklch(0 0 0 / 0.7), 0 0 0 1px oklch(0.4 0.05 60 / 0.15);
+  --stone: #f6f5f1;
+  --sage: #eef2eb;
+  --forest: #12392d;
 }
 
 @layer base {
@@ -94,32 +90,29 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    background-image:
-      radial-gradient(1200px 600px at 80% -10%, oklch(0.74 0.18 55 / 0.18), transparent 60%),
-      radial-gradient(900px 500px at 0% 30%, oklch(0.46 0.08 55 / 0.12), transparent 60%);
-    background-attachment: fixed;
   }
-  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  h1, h2, h3, h4 { font-family: var(--font-sans); letter-spacing: -0.03em; }
 }
 
 @layer utilities {
-  .text-gradient {
-    background: var(--gradient-text);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .bg-sunrise { background: var(--gradient-sunrise); }
+  .text-gradient { color: var(--ivory); }
+  .bg-sunrise { background: var(--primary); }
   .glass {
-    background: linear-gradient(180deg, oklch(0.22 0.02 55 / 0.55), oklch(0.16 0.012 50 / 0.45));
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid oklch(0.86 0.15 82 / 0.12);
-    box-shadow: var(--shadow-elev);
+    background: #ffffff;
+    border: 1px solid var(--border);
+    box-shadow: 0 24px 48px -32px rgb(13 13 13 / 0.18);
   }
-  .glow { box-shadow: var(--shadow-glow); }
-  .ring-gold { box-shadow: 0 0 0 1px oklch(0.86 0.15 82 / 0.35), 0 0 40px -10px oklch(0.86 0.15 82 / 0.4); }
-  .hairline { background-image: linear-gradient(90deg, transparent, oklch(0.86 0.15 82 / 0.5), transparent); height: 1px; }
+  .glow { box-shadow: none; }
+  .ring-gold { box-shadow: 0 0 0 1px var(--border); }
+  .hairline { background: var(--border); height: 1px; }
+  .lift { transition: box-shadow 0.3s ease, transform 0.4s ease; }
+  .group:hover .lift { box-shadow: 0 24px 48px -24px rgb(13 13 13 / 0.28); }
+  .group:hover .lift-art { transform: scale(1.02); }
+  .lift-art { transition: transform 0.4s ease; }
+  @media (prefers-reduced-motion: reduce) {
+    .lift, .lift-art { transition: none; }
+    .group:hover .lift-art { transform: none; }
+  }
 }
 
 @font-face {
