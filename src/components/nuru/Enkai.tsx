@@ -12,19 +12,25 @@ export function Enkai() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
-              href="#docs"
+              href="https://github.com/Xmanuel01/Enkai/blob/main/docs/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-full bg-foreground px-[22px] py-3.5 text-[15px] font-medium text-background hover:opacity-85"
             >
               Read documentation
             </a>
             <a
-              href="#github"
+              href="https://github.com/Xmanuel01/Enkai"
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-full border border-[#cfd8ca] bg-white px-[22px] py-[13px] text-[15px] font-medium hover:bg-[#fbfcfa]"
             >
               View GitHub
             </a>
             <a
-              href="#install"
+              href="https://github.com/Xmanuel01/Enkai/blob/main/INSTALL.md"
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-full border border-[#cfd8ca] bg-white px-[22px] py-[13px] text-[15px] font-medium hover:bg-[#fbfcfa]"
             >
               Install Enkai

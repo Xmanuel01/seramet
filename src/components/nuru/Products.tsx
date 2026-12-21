@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 type Item = {
-  href: string;
+  href?: string;
   label: string;
   title: string;
   art: ReactNode;
@@ -50,7 +50,6 @@ const items: Item[] = [
     ),
   },
   {
-    href: "#products",
     label: "Developer tool · In development",
     title: "Seramet IDE",
     bg: "bg-[#dfe5f0]",
@@ -100,23 +99,32 @@ export function Products() {
         <h2 className="text-[32px] font-medium tracking-[-0.02em]">Products</h2>
       </div>
       <div className="grid grid-cols-1 gap-x-5 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
-        {items.map((it) => (
-          <a
-            key={it.title}
-            href={it.href}
-            className={`group block min-w-0 ${it.wide ? "md:col-span-2" : ""}`}
-          >
-            <div
-              className={`lift relative flex items-center justify-center overflow-hidden rounded-3xl ${it.bg} ${it.ratio} md:aspect-auto md:h-[380px] xl:h-[440px]`}
-            >
-              {it.art}
+        {items.map((it) => {
+          const cls = `block min-w-0 ${it.wide ? "md:col-span-2" : ""}`;
+          const body = (
+            <>
+              <div
+                className={`lift relative flex items-center justify-center overflow-hidden rounded-3xl ${it.bg} ${it.ratio} md:aspect-auto md:h-[380px] xl:h-[440px]`}
+              >
+                {it.art}
+              </div>
+              <div className="px-1 pt-4">
+                <div className="text-[13px] text-muted-foreground">{it.label}</div>
+                <h3 className="mt-1.5 text-xl font-medium tracking-[-0.01em]">{it.title}</h3>
+              </div>
+            </>
+          );
+          // Products without a page yet (Seramet IDE) are shown, not linked.
+          return it.href ? (
+            <a key={it.title} href={it.href} className={`group ${cls}`}>
+              {body}
+            </a>
+          ) : (
+            <div key={it.title} className={cls}>
+              {body}
             </div>
-            <div className="px-1 pt-4">
-              <div className="text-[13px] text-muted-foreground">{it.label}</div>
-              <h3 className="mt-1.5 text-xl font-medium tracking-[-0.01em]">{it.title}</h3>
-            </div>
-          </a>
-        ))}
+          );
+        })}
       </div>
     </section>
   );
