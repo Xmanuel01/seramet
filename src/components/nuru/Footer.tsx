@@ -18,6 +18,14 @@ const groups = [
     ],
   },
   {
+    title: "Developers",
+    links: [
+      { label: "Enkai docs", href: "https://github.com/Xmanuel01/Enkai/blob/main/docs/README.md" },
+      { label: "GitHub", href: "https://github.com/Xmanuel01/Enkai" },
+      { label: "Install Enkai", href: "https://github.com/Xmanuel01/Enkai/blob/main/INSTALL.md" },
+    ],
+  },
+  {
     title: "Contact",
     links: [
       { label: "hello@seramet.ai", href: "mailto:hello@seramet.ai" },
@@ -29,7 +37,7 @@ const groups = [
 export function Footer() {
   return (
     <footer id="contact" className="border-t border-[#ebe9e3] bg-[var(--stone)]">
-      <div className="mx-auto grid max-w-[1360px] gap-10 px-6 pt-16 pb-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-[1360px] gap-10 px-6 pt-16 pb-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
         <div>
           <Logo />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
